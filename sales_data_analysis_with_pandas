@@ -1,0 +1,73 @@
+
+import pandas as pd
+
+# Step 1: Create Sample Sales Dataset
+data = {
+    'Order_ID': [101, 102, 103, 104, 105, 106, 107, 108],
+    'Product': ['Laptop', 'Mobile', 'Tablet', 'Laptop',
+                'Mobile', 'Headphones', 'Tablet', 'Laptop'],
+    'Category': ['Electronics', 'Electronics', 'Electronics',
+                 'Electronics', 'Electronics', 'Accessories',
+                 'Electronics', 'Electronics'],
+    'Region': ['North', 'South', 'East', 'West',
+               'North', 'South', 'East', 'West'],
+    'Quantity': [2, 3, 1, 1, 2, 4, 2, 1],
+    'Price': [50000, 20000, 15000, 50000,
+              20000, 2000, 15000, 50000],
+    'Date': ['2026-01-05', '2026-01-10',
+             '2026-01-15', '2026-02-02',
+             '2026-02-10', '2026-02-15',
+             '2026-03-01', '2026-03-05']
+}
+
+df = pd.DataFrame(data)
+
+# Step 2: Convert Date Format
+df['Date'] = pd.to_datetime(df['Date'])
+
+# Step 3: Calculate Total Sales
+df['Total_Sales'] = df['Quantity'] * df['Price']
+
+print("Sales Dataset:")
+print(df)
+
+# Step 4: Calculate Key Metrics
+total_sales = df['Total_Sales'].sum()
+average_order_value = df['Total_Sales'].mean()
+total_orders = df['Order_ID'].nunique()
+
+print("\n----- SALES SUMMARY -----")
+print("Total Sales:", total_sales)
+print("Average Order Value:", round(average_order_value, 2))
+print("Total Orders:", total_orders)
+
+# Step 5: Top Selling Products
+top_products = df.groupby('Product')['Total_Sales'].sum().sort_values(ascending=False)
+
+print("\nTop Products:")
+print(top_products)
+
+# Step 6: Category Wise Sales
+category_sales = df.groupby('Category')['Total_Sales'].sum()
+
+print("\nCategory Wise Sales:")
+print(category_sales)
+
+# Step 7: Region Wise Sales
+region_sales = df.groupby('Region')['Total_Sales'].sum()
+
+print("\nRegion Wise Sales:")
+print(region_sales)
+
+# Step 8: Monthly Sales Analysis
+df['Month'] = df['Date'].dt.month_name()
+
+monthly_sales = df.groupby('Month')['Total_Sales'].sum()
+
+print("\nMonthly Sales:")
+print(monthly_sales)
+
+# Step 9: Save Analysis Results
+df.to_csv('sales_analysis.csv', index=False)
+
+print("\nSales Analysis Completed Successfully!")
